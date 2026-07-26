@@ -1,0 +1,28 @@
+# Version control
+.git
+.gitignore
+.github
+
+# Docs
+DEPLOY.md
+README.md
+*.md
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+.vscode
+.idea
+
+# Env files (never bake secrets into the image)
+.env
+.env.*
+!.env.example
+
+# Docker files themselves (not needed inside image)
+docker-compose.yml
+Dockerfile
+.dockerignore
+
+# Render config (not needed inside image)
+render.yaml

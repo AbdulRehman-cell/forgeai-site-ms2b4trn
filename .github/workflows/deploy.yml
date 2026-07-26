@@ -1,0 +1,77 @@
+name: Build, Test & Deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  IMAGE_NAME: static-site
+
+jobs:
+  build-and-test:
+    name: Build & Smoke Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Lint HTML files (basic sanity check)
+        run: |
+          for f in index.html about.html contact.html courses.html register.html; do
+            if [ ! -f "$f" ]; then
+              echo "Missing expected file: $f"
+              exit 1
+            fi
+          done
+          echo "All expected HTML files present."
+
+      - name: Build Docker image
+        run: docker build -t "${{ env.IMAGE_NAME }}:${{ github.sha }}" .
+
+      - name: Run container for smoke test
+        run: |
+          docker run -d --name smoke-test -p 8080:8080 "${{ env.IMAGE_NAME }}:${{ github.sha }}"
+          # Wait for container health check to pass
+          for i in $(seq 1 10); do
+            STATUS=$(docker inspect --format='{{.State.Health.Status}}' smoke-test || echo "starting")
+            if [ "$STATUS" = "healthy" ]; then
+              echo "Container is healthy."
+              break
+            fi
+            echo "Waiting for container to become healthy... ($i/10)"
+            sleep 3
+          done
+          if [ "$STATUS" != "healthy" ]; then
+            echo "Container failed health check."
+            docker logs smoke-test
+            exit 1
+          fi
+
+      - name: Verify homepage responds
+        run: curl -f http://localhost:8080/ || (docker logs smoke-test && exit 1)
+
+      - name: Cleanup
+        if: always()
+        run: docker rm -f smoke-test || true
+
+  deploy:
+    name: Deploy to Render
+    needs: build-and-test
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Render Deploy Hook
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$RENDER_DEPLOY_HOOK_URL" ]; then
+            echo "RENDER_DEPLOY_HOOK_URL secret not set. Skipping deploy trigger."
+            echo "Add it in GitHub repo Settings > Secrets > Actions."
+            exit 1
+          fi
+          curl -fsSL -X POST "$RENDER_DEPLOY_HOOK_URL"

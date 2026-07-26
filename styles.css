@@ -1,0 +1,710 @@
+/* ── ForgeAI enhancement layer (loads after the original styles) ── */
+/* ==========================================================================
+   NOVA ONLINE ACADEMY - PREMIUM STYLESHEET
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Lora:ital,wght@0,700;0,900;1,700&display=swap');
+
+:root {
+  /* Design Brief Color Variables */
+  --bg: #f6f3ef;
+  --surface: #fffdfa;
+  --surface-2: #f3e6dc;
+  --text: #232224;
+  --muted: #76736f;
+  --primary: #b91c1c;
+  --primary-hover: #a11212;
+  --secondary: #065f46;
+  --accent: #bfae61;
+  --border: #e4d3c3;
+
+  /* Typography Scale */
+  --font-serif: 'Lora', serif;
+  --font-sans: 'Inter', sans-serif;
+  --h1: clamp(2.5rem, 6vw, 3.7rem);
+  --h2: clamp(1.7rem, 4vw, 2.4rem);
+  --h3: clamp(1.15rem, 3vw, 1.45rem);
+  --body: clamp(1rem, 2vw, 1.15rem);
+
+  /* Elevation */
+  --shadow-sm: 0 2px 8px rgba(35, 34, 36, 0.04);
+  --shadow-md: 0 12px 30px rgba(35, 34, 36, 0.06);
+  --shadow-lg: 0 20px 48px rgba(35, 34, 36, 0.1);
+  --transition: all 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ==========================================================================
+   RESET & FOUNDATIONS
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--body);
+  line-height: 1.69;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img, video {
+  max-width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+/* ==========================================================================
+   GLOBAL COMPONENT POLISH
+   ========================================================================== */
+
+/* Section Paddings & Headers */
+.nv-section {
+  padding: clamp(60px, 8vw, 100px) 0;
+}
+.nv-section-sm {
+  padding: 40px 0;
+}
+
+.nv-container {
+  max-width: var(--content-max-width, 1080px);
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: 24px;
+  padding-left: 24px;
+}
+
+.nv-section-head {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 48px auto;
+}
+
+.nv-section-head .nv-eyebrow {
+  display: inline-block;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 12px;
+  position: relative;
+}
+
+.nv-section-head .nv-eyebrow::after {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 2px;
+  background-color: var(--accent);
+  margin: 8px auto 0 auto;
+}
+
+/* Typography Polish */
+.nv-h1, .nv-h2, .nv-h3 {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.nv-h1 {
+  font-size: var(--h1);
+  line-height: 1.12;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.nv-h2 {
+  font-size: var(--h2);
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+}
+
+.nv-h3 {
+  font-size: var(--h3);
+  line-height: 1.24;
+}
+
+.nv-lead {
+  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* Hero Accent Pattern */
+.nv-grad {
+  position: relative;
+  color: var(--secondary);
+  display: inline-block;
+}
+
+.nv-grad::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 4px;
+  width: 100%;
+  height: 6px;
+  background-color: var(--accent);
+  opacity: 0.4;
+  z-index: -1;
+  border-radius: 2px;
+}
+
+/* Buttons (Pill shaped, custom accents) */
+.nv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 14px 32px;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+
+.nv-btn-primary {
+  background-color: var(--primary);
+  color: #ffffff;
+  border-top: 2px solid var(--accent);
+  transition: var(--transition);
+}
+
+.nv-btn-primary:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.nv-btn-glass {
+  background-color: rgba(255, 253, 250, 0.7);
+  border: 1px solid var(--border);
+  color: var(--text);
+  backdrop-filter: blur(8px);
+}
+
+.nv-btn-glass:hover {
+  background-color: var(--surface-2);
+  transform: translateY(-2px);
+}
+
+.nv-btn-dark {
+  background-color: var(--secondary);
+  color: #ffffff;
+}
+
+.nv-btn-dark:hover {
+  background-color: #044b37;
+  transform: translateY(-2px);
+}
+
+/* Cards Motif */
+.nv-card {
+  background-color: var(--surface);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  padding: 32px;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.nv-card::before {
+  content: "✦";
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-size: 14px;
+  color: var(--accent);
+  opacity: 0.6;
+}
+
+.nv-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--accent);
+}
+
+/* Grids layout */
+.nv-grid {
+  display: grid;
+  gap: 24px;
+}
+
+.nv-grid-3 {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.nv-grid-4 {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+/* ==========================================================================
+   NAVIGATION
+   ========================================================================== */
+.nv-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(246, 243, 239, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 0;
+}
+
+.nv-nav-inner {
+  max-width: var(--content-max-width, 1080px);
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nv-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nv-brand img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+}
+
+.nv-brand span {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--text);
+  line-height: 1.1;
+}
+
+.nv-brand small {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+
+.nv-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nv-links a {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text);
+  padding: 6px 0;
+  position: relative;
+}
+
+.nv-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--accent);
+  transition: var(--transition);
+}
+
+.nv-links a:hover::after {
+  width: 100%;
+}
+
+.nv-nav-cta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Burger Menu Mobile */
+.nv-burger {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.nv-burger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background-color: var(--text);
+  position: relative;
+  transition: var(--transition);
+}
+
+.nv-burger span::before, .nv-burger span::after {
+  content: '';
+  position: absolute;
+  width: 24px;
+  height: 2px;
+  background-color: var(--text);
+  left: 0;
+  transition: var(--transition);
+}
+
+.nv-burger span::before { top: -6px; }
+.nv-burger span::after { top: 6px; }
+
+/* Drawer Drawer Mobil */
+.nv-drawer {
+  display: none;
+}
+
+/* ==========================================================================
+   HERO SECTION
+   ========================================================================== */
+.nv-hero {
+  position: relative;
+  padding: clamp(60px, 10vw, 120px) 0;
+  background: radial-gradient(circle at top right, var(--surface-2) 0%, var(--bg) 60%, var(--surface) 100%);
+  overflow: hidden;
+}
+
+/* Geometric Islamic Tessellation Backdrop Overlay */
+.nv-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  opacity: 0.04;
+  background-image: radial-gradient(var(--accent) 1px, transparent 1px),
+                    radial-gradient(var(--accent) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+  pointer-events: none;
+}
+
+.nv-hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.nv-eyebrow {
+  display: inline-block;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.nv-hero-actions {
+  display: flex;
+  gap: 16px;
+  margin: 32px 0 40px 0;
+  flex-wrap: wrap;
+}
+
+/* Micro statistics on Hero */
+.nv-hero-mini {
+  display: flex;
+  gap: 32px;
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+}
+
+.nv-hero-mini .m b {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  color: var(--primary);
+  line-height: 1.2;
+}
+
+.nv-hero-mini .m span {
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* Slider and visual block */
+.nv-hero-visual {
+  position: relative;
+}
+
+.nv-hero-card {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--accent);
+  background-color: var(--surface);
+  aspect-ratio: 4 / 3;
+}
+
+.nv-hero-slides {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+.nv-hero-slides img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.nv-hero-dots {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+
+.nv-hero-dots button {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.5);
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.nv-hero-dots button.active {
+  background-color: var(--accent);
+  transform: scale(1.3);
+}
+
+/* Floating Badges */
+.nv-float {
+  position: absolute;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: var(--shadow-md);
+  animation: floaty 4s ease-in-out infinite alternate;
+}
+
+.nv-float.f1 {
+  top: 10%;
+  left: -20px;
+}
+
+.nv-float.f2 {
+  bottom: 10%;
+  right: -20px;
+  animation-delay: 2s;
+}
+
+.nv-float .ic {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--surface-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--secondary);
+}
+
+@keyframes floaty {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-8px); }
+}
+
+/* ==========================================================================
+   STATS SECTION
+   ========================================================================== */
+.nv-stat {
+  text-align: center;
+  padding: 24px;
+  background-color: var(--surface-2);
+}
+
+.nv-stat b {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  color: var(--secondary);
+  line-height: 1.2;
+}
+
+.nv-stat span {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   TEACH / SERVICES SECTION
+   ========================================================================== */
+.nv-teach {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.nv-chip {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background-color: var(--surface-2);
+  color: var(--secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  font-size: 1.25rem;
+}
+
+.nv-teach h3 {
+  margin: 0 0 12px 0;
+  font-size: 1.25rem;
+}
+
+.nv-teach p {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 24px;
+  flex-grow: 1;
+}
+
+.nv-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--accent);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+
+/* ==========================================================================
+   COUNTRIES / GEOGRAPHIC REACH
+   ========================================================================== */
+.nv-country {
+  text-align: center;
+  padding: 36px 24px;
+}
+
+.nv-country .flag {
+  font-size: 2.5rem;
+  margin-bottom: 12px;
+}
+
+.nv-country h3 {
+  margin: 0 0 6px 0;
+  font-size: 1.2rem;
+}
+
+.nv-country b {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  color: var(--primary);
+  line-height: 1.2;
+}
+
+.nv-country span {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   ALIGNMENT UTILITIES & EXTRAS
+   ========================================================================== */
+.nv-center {
+  text-align: center;
+}
+
+.mt-l {
+  margin-top: 48px;
+}
+
+.nv-reveal {
+  opacity: 1; /* Preloaded states handle animations */
+}
+
+/* Responsive Overrides */
+@media (max-width: 991px) {
+  .nv-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  
+  .nv-hero-visual {
+    max-width: 500px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .nv-links {
+    display: none;
+  }
+
+  .nv-burger {
+    display: block;
+  }
+}
+
+@media (max-width: 576px) {
+  .nv-hero-actions {
+    flex-direction: column;
+  }
+  
+  .nv-btn {
+    width: 100%;
+  }
+
+  .nv-hero-mini {
+    flex-direction: column;
+    gap: 16px;
+  }
+}
+
+
+/* Scroll reveal (additive — never hides content if JS fails) */
+.fa-reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.fa-in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){.fa-reveal{opacity:1;transform:none;transition:none}}
+
+/* ── Final deterministic fixes (win over generated CSS) ── */
+.gradient-text, .text-gradient { background-image: linear-gradient(100deg, var(--primary, #6d5efb), var(--accent, #22d3ee)); }
+.gradient-text, .text-gradient {
+  -webkit-background-clip: text !important; background-clip: text !important;
+  -webkit-text-fill-color: transparent !important; color: transparent !important;
+  padding: 0 !important; box-shadow: none !important; border-radius: 0 !important;
+}

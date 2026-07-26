@@ -1,0 +1,2 @@
+// ForgeAI enhancements
+(function(){try{var els=document.querySelectorAll('section,.card,.feature,.testimonial');if(!els.length||!('IntersectionObserver'in window))return;els.forEach(function(el){el.classList.add('fa-reveal')});var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('fa-in');io.unobserve(e.target)}})},{threshold:.12});els.forEach(function(el){io.observe(el)})}catch(e){}})();
